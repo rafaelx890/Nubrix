@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Dashboard financeiro</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon" aria-hidden="true"></span>
+        <span>Nubrix</span>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="finance-app">
+      <div class="container">
+
+        <!-- CABEÇALHO DO DASHBOARD -->
+        <div class="app-header">
+          <span class="section-badge">Dashboard financeiro</span>
+
+          <h1>Gerencie suas finanças</h1>
+
+          <p>
+            Adicione receitas, despesas, acompanhe metas financeiras,
+            filtre por mês e visualize seus gastos por categoria.
+          </p>
+        </div>
+
+        <!-- AÇÕES SUPERIORES -->
+        <div class="dashboard-actions">
+          <div class="filter-box">
+            <label for="monthFilter">Filtrar por mês</label>
+
+            <select id="monthFilter">
+              <option value="all">Todos os meses</option>
+              <option value="01">Janeiro</option>
+              <option value="02">Fevereiro</option>
+              <option value="03">Março</option>
+              <option value="04">Abril</option>
+              <option value="05">Maio</option>
+              <option value="06">Junho</option>
+              <option value="07">Julho</option>
+              <option value="08">Agosto</option>
+              <option value="09">Setembro</option>
+              <option value="10">Outubro</option>
+              <option value="11">Novembro</option>
+              <option value="12">Dezembro</option>
+            </select>
+          </div>
+
+          <button id="exportBtn" class="btn-primary" type="button">
+            Exportar dados
+          </button>
+        </div>
+
+        <div class="app-grid">
+
+          <!-- FORMULÁRIO DE TRANSAÇÃO -->
+          <article class="form-card">
+            <h2>Nova transação</h2>
+
+            <form id="transactionForm">
+              <div class="form-group">
+                <label for="description">Descrição</label>
+                <input
+                  type="text"
+                  id="description"
+                  placeholder="Ex: Salário, mercado, internet..."
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="amount">Valor</label>
+                <input
+                  type="number"
+                  id="amount"
+                  placeholder="Ex: 150.00"
+                  step="0.01"
+                  min="0.01"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="category">Categoria</label>
+                <select id="category" required>
+                  <option value="">Selecione</option>
+                  <option value="Salário">Salário</option>
+                  <option value="Alimentação">Alimentação</option>
+                  <option value="Transporte">Transporte</option>
+                  <option value="Moradia">Moradia</option>
+                  <option value="Lazer">Lazer</option>
+                  <option value="Educação">Educação</option>
+                  <option value="Saúde">Saúde</option>
+                  <option value="Investimentos">Investimentos</option>
+                  <option value="Outros">Outros</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="type">Tipo</label>
+                <select id="type" required>
+                  <option value="income">Receita</option>
+                  <option value="expense">Despesa</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="date">Data</label>
+                <input
+                  type="date"
+                  id="date"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn-primary btn-full">
+                Adicionar transação
+              </button>
+            </form>
+          </article>
+
+          <!-- DASHBOARD PRINCIPAL -->
+          <article class="app-dashboard">
+
+            <!-- CARDS DE RESUMO -->
+            <div class="summary-grid">
+              <div class="summary-card">
+                <span>Saldo atual</span>
+                <strong id="balance">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-card income">
+                <span>Receitas</span>
+                <strong id="income">R$ 0,00</strong>
+              </div>
+
+              <div class="summary-card expense">
+                <span>Despesas</span>
+                <strong id="expenses">R$ 0,00</strong>
+              </div>
+            </div>
+
+            <!-- GRÁFICO RECEITAS X DESPESAS -->
+            <div class="chart-panel">
+              <div class="chart-info">
+                <h2>Resumo visual</h2>
+                <p>
+                  O gráfico mostra a proporção entre receitas e despesas
+                  conforme o mês selecionado.
+                </p>
+              </div>
+
+              <div
+                class="big-chart"
+                id="mainChart"
+                aria-label="Gráfico de receitas e despesas"
+              ></div>
+            </div>
+
+            <!-- GRÁFICO POR CATEGORIA -->
+            <div class="category-panel">
+              <div class="category-header">
+                <h2>Gastos por categoria</h2>
+                <p>
+                  Veja quais categorias mais impactam seu orçamento.
+                </p>
+              </div>
+
+              <div class="category-content">
+                <div
+                  class="category-chart"
+                  id="categoryChart"
+                  aria-label="Gráfico de gastos por categoria"
+                ></div>
+
+                <ul class="category-list" id="categoryList">
+                  <li class="empty-message">
+                    Nenhuma despesa cadastrada ainda.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- LISTA DE TRANSAÇÕES -->
+            <div class="transactions-panel">
+              <div class="transactions-header">
+                <h2>Transações</h2>
+
+                <button id="clearBtn" class="btn-secondary" type="button">
+                  Limpar tudo
+                </button>
+              </div>
+
+              <ul class="transactions-list" id="transactionsList">
+                <li class="empty-message">
+                  Nenhuma transação cadastrada ainda.
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- METAS FINANCEIRAS -->
+        <section class="goals-section">
+          <div class="goals-header">
+            <div>
+              <span class="section-badge">Metas financeiras</span>
+              <h2>Planeje seus objetivos</h2>
+              <p>
+                Cadastre metas, acompanhe o progresso e veja quanto falta
+                para alcançar seus objetivos.
+              </p>
+            </div>
+          </div>
+
+          <div class="goals-grid">
+
+            <!-- FORMULÁRIO DE META -->
+            <article class="goal-form-card">
+              <h3>Nova meta</h3>
+
+              <form id="goalForm">
+                <div class="form-group">
+                  <label for="goalName">Nome da meta</label>
+                  <input
+                    type="text"
+                    id="goalName"
+                    placeholder="Ex: Reserva de emergência"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="goalTarget">Valor desejado</label>
+                  <input
+                    type="number"
+                    id="goalTarget"
+                    placeholder="Ex: 5000"
+                    step="0.01"
+                    min="0.01"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="goalSaved">Valor guardado</label>
+                  <input
+                    type="number"
+                    id="goalSaved"
+                    placeholder="Ex: 1200"
+                    step="0.01"
+                    min="0"
+                    required
+                  />
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">
+                  Adicionar meta
+                </button>
+              </form>
+            </article>
+
+            <!-- LISTA DE METAS -->
+            <article class="goals-list-card">
+              <div class="goals-list-header">
+                <h3>Minhas metas</h3>
+
+                <button id="clearGoalsBtn" class="btn-secondary" type="button">
+                  Limpar metas
+                </button>
+              </div>
+
+              <div class="goals-list" id="goalsList">
+                <div class="empty-message">
+                  Nenhuma meta cadastrada ainda.
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
